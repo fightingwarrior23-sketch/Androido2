@@ -61,6 +61,15 @@ class MainActivity : Activity() {
                 override fun shouldOverrideUrlLoading(
                     view: WebView, request: WebResourceRequest
                 ): Boolean = request.url.host != host
+
+                override fun onPageFinished(view: WebView, url: String?) {
+                    view.evaluateJavascript(
+                        "(function(){var s=document.createElement('style');" +
+                        "s.textContent='*{-webkit-tap-highlight-color:transparent!important;" +
+                        "-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;" +
+                        "outline:none!important}';document.head.appendChild(s)})()", null
+                    )
+                }
             }
         }
         setContentView(web)
